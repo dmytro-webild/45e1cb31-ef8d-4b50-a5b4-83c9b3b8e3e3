@@ -1,0 +1,125 @@
+import { Outlet } from "react-router-dom";
+import NavbarFloatingPill from "@/components/navbars/NavbarFloatingPill";
+import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark";
+
+export default function Layout() {
+  return (
+    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="tray" data-pattern="none">
+      <header data-webild-section="Header">
+        <NavbarFloatingPill
+          brand="System Maven"
+          navItems={[
+            {
+              name: "Services",
+              href: "#services"
+            },
+            {
+              name: "Process",
+              href: "#metrics-tray-counters"
+            },
+            {
+              name: "About",
+              href: "#about"
+            },
+            {
+              name: "Recognition",
+              href: "#customers"
+            },
+            {
+              name: "FAQ",
+              href: "#faq-tray-accordion-1"
+            }
+          ]}
+          cta={{
+            text: "Start a build",
+            href: "#contact-dark-form-card"
+          }}
+          introDelay={1.2}
+          logoSrc="https://storage.googleapis.com/webild/users/user_3OII0fwgBWN9rIshCLuq77N8hav/uploaded-1798826415693-njd57q65.jpg"
+        />
+      </header>
+      <main className="flex-grow" data-button="chip" data-card="tray" data-pattern="none">
+        <Outlet />
+      </main>
+      <footer data-webild-section="Footer" data-section="footer">
+        <FooterTrayWordmark
+          brand="System Maven"
+          wordmark="System Maven."
+          columns={[
+            {
+              title: "Services",
+              links: [
+                {
+                  text: "Gaming PCs",
+                  href: "#services"
+                },
+                {
+                  text: "Business Servers",
+                  href: "#services"
+                },
+                {
+                  text: "Repair & Troubleshooting",
+                  href: "#services"
+                }
+              ]
+            },
+            {
+              title: "Company",
+              links: [
+                {
+                  text: "About Us",
+                  href: "#about"
+                },
+                {
+                  text: "Local Recognition",
+                  href: "#customers"
+                },
+                {
+                  text: "Home",
+                  href: "#home"
+                }
+              ]
+            },
+            {
+              title: "Orders",
+              links: [
+                {
+                  text: "How Orders Work",
+                  href: "#metrics-tray-counters"
+                },
+                {
+                  text: "Workshop Schedule",
+                  href: "#faq-tray-accordion-1"
+                },
+                {
+                  text: "Privacy",
+                  href: "#"
+                }
+              ]
+            },
+            {
+              title: "Contact",
+              links: [
+                {
+                  text: "Email us",
+                  href: "#contact-dark-form-card"
+                },
+                {
+                  text: "systemmaven.co",
+                  href: "https://systemmaven.co"
+                },
+                {
+                  text: "Message the Founders",
+                  href: "#contact-dark-form-card"
+                }
+              ]
+            }
+          ]}
+          copyright="© 2027 System Maven. All rights reserved."
+          topText="Back to top"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3OII0fwgBWN9rIshCLuq77N8hav/uploaded-1798826415693-njd57q65.jpg"
+        />
+      </footer>
+    </div>
+  );
+}

@@ -88,15 +88,20 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], socials = 
                 <motion.div key={`${i}-${column.title}`} {...rise(0.1 + i * 0.08)} className="flex min-w-0 flex-col gap-[1rem]">
                   <h3 className="text-[length:var(--text-label)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]">{column.title}</h3>
                   <div className="flex flex-col gap-[0.5rem]">
-                    {column.links.slice(0, 8).map((link, j) => (
-                      <a
-                        key={`${j}-${link.text}`}
-                        href={link.href}
-                        className="w-fit text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere] transition-opacity duration-300 hover:opacity-60"
-                      >
-                        {link.text}
-                      </a>
-                    ))}
+                    {column.links.slice(0, 8).map((link, j) => {
+                      const isExternal = /^https?:\/\//i.test(link.href);
+                      return (
+                        <a
+                          key={`${j}-${link.text}`}
+                          href={link.href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                          className="w-fit text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere] transition-opacity duration-300 hover:opacity-60"
+                        >
+                          {link.text}
+                        </a>
+                      );
+                    })}
                   </div>
                 </motion.div>
               ))}

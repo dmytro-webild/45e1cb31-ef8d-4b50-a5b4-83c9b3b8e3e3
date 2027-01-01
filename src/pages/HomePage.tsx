@@ -23,8 +23,8 @@ export default function HomePage() {
         <HeroBoardFrame
           className="bg-transparent"
           tag="Trumbull, CT"
-          title="Custom PCs and local tech help"
-          description="Custom computers, everyday troubleshooting, and hands-on help fixing things from two student founders in Trumbull."
+          title="Custom PCs, websites, and tech help"
+          description="Custom computers, website creation, repairs, and hands-on tech help from two student founders in Trumbull. Always available—we message right after our classes end."
           primaryButton={{
             text: "Start a build",
             href: "#contact-dark-form-card"
@@ -72,8 +72,8 @@ export default function HomePage() {
         <FeaturesBentoWidgets
           className="bg-transparent"
           tag="Services"
-          title="Hardware built and fixed in Trumbull"
-          description="Custom computers, repairs, and everyday tech help, tailored to how you play or work."
+          title="PCs, websites, and repairs in Trumbull"
+          description="Custom computers, website creation, repairs, and everyday tech help, tailored to how you play or work."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/modern-monitor-elegant-table_23-2150706405.jpg"
           items={[
             {
@@ -91,9 +91,9 @@ export default function HomePage() {
             },
             {
               title: "Tested before handoff",
-              description: "Every custom system goes through full stability checks before delivery.",
+              description: "Every custom system and website goes through full checks before delivery.",
               value: "100%",
-              valueLabel: "custom-spec builds verified"
+              valueLabel: "custom builds verified"
             },
             {
               title: "Everyday tech help",
@@ -103,7 +103,7 @@ export default function HomePage() {
             },
             {
               title: "What comes included",
-              description: "Practical steps for custom builds, fixes, and everyday tech support.",
+              description: "Practical steps for custom builds, websites, fixes, and everyday tech support.",
               rows: [
                 {
                   label: "Part compatibility check",
@@ -116,6 +116,10 @@ export default function HomePage() {
                 {
                   label: "Hardware diagnostics",
                   value: "Thorough"
+                },
+                {
+                  label: "Website design & launch",
+                  value: "Custom"
                 }
               ]
             },
@@ -126,10 +130,15 @@ export default function HomePage() {
               imageAlt: "Top view circuit board repair"
             },
             {
-              title: "Focused service lineup",
-              description: "Custom computers, hands-on repairs, and everyday tech help.",
-              value: "3",
-              valueLabel: "core service specialties"
+              tag: "Web",
+              title: "Website creation",
+              description: "Clean, mobile-friendly websites built for local businesses and personal projects.",
+              tags: [
+                "Custom Design",
+                "Mobile Ready",
+                "Fast Setup",
+                "Easy Updates"
+              ]
             }
           ]}
         />
@@ -287,34 +296,34 @@ export default function HomePage() {
       <div id="faq-tray-accordion-1" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq-tray-accordion-1">
         <FaqTrayAccordion
           tag="Availability"
-          title="When we are in"
-          highlight="the workshop"
+          title="Always ready when"
+          highlight="you need us"
           items={[
             {
-              title: "When do you work on builds and repairs?",
-              description: "We work after school and on weekends so every system gets our full focus."
+              title: "When are you available?",
+              description: "We are always available for custom PC builds, website creation, repairs, and tech help. Reach out anytime and we will message you right after our classes end."
             },
             {
-              title: "Are you available on Mondays and Wednesdays?",
-              description: "No. We have school sports on Mondays and Wednesdays, so work pauses on those days."
+              title: "Are you available every day?",
+              description: "Yes. We are always available to take on new projects and answer questions—just send a message and we will get back to you right after our classes end."
             },
             {
-              title: "How do I reach you to customize my parts?",
-              description: "After you place an order at systemmaven.co and pay the service fee, you can text us directly to finalize specifications."
+              title: "How do I reach you to customize my parts or website?",
+              description: "After you place an order at systemmaven.co and pay the service fee, you can text us directly to finalize your PC specifications or website details."
             },
             {
               title: "Can I message you during school hours?",
-              description: "You can send a text anytime, and we will reply once classes and practice wrap up for the day."
+              description: "Yes, send a message anytime. We are always available and will message you right after our classes end."
             },
             {
-              title: "Do weekends include both builds and repairs?",
-              description: "Yes. Weekends give us dedicated bench time for custom assembly, diagnostics, and troubleshooting before your system ships."
+              title: "Do you handle website creation, builds, and repairs on weekends too?",
+              description: "Yes. We take on custom PCs, websites, diagnostics, and troubleshooting all week, with extra hands-on time on weekends."
             }
           ]}
           help={{
             label: "Gavin Intellisano",
             title: "Still have questions?",
-            description: "Co-founder in Trumbull. Send a note using the form for a reply after school.",
+            description: "Co-founder in Trumbull. We are always available—send a note anytime and we will message you right after our classes end.",
             cta: {
               text: "Send a message",
               href: "#contact-dark-form-card"
@@ -328,20 +337,20 @@ export default function HomePage() {
       <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
         <ContactDarkFormCard
           submitText="Send message"
-          successText="Thanks. Gavin and Mason will be in touch soon."
+          successText="Thanks. We are always available and will message you right after our classes end."
           sendingText="Sending..."
           errorText="Not sent. Please try again."
           fields={{
             name: "Name",
             email: "Email",
             company: "Company (optional)",
-            message: "Build or repair details"
+            message: "Project, build, or repair details"
           }}
           placeholders={{
             name: "Your full name",
             email: "hello@example.com",
             company: "Business name, if any",
-            message: "Tell us about your PC build, repair, or what you need help fixing."
+            message: "Tell us about your PC build, website, repair, or what you need help fixing. We'll message you right after our classes end."
           }}
           title="Message Gavin and Mason"
         />

@@ -64,6 +64,10 @@ export default function Layout() {
                   href: "#services"
                 },
                 {
+                  text: "Website Creation",
+                  href: "#services"
+                },
+                {
                   text: "Tech Help",
                   href: "#services"
                 },

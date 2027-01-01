@@ -129,6 +129,26 @@ export default function Layout() {
               ]
             }
           ]}
+          socials={[
+            {
+              icon: "instagram",
+              label: "@system_maven",
+              href: "https://www.instagram.com/system_maven/",
+              ariaLabel: "System Maven on Instagram (@system_maven)"
+            },
+            {
+              icon: "linkedin",
+              label: "Gavin Intellisano",
+              href: "https://www.linkedin.com/in/gavinintellisano/",
+              ariaLabel: "Gavin Intellisano on LinkedIn"
+            },
+            {
+              icon: "linkedin",
+              label: "Mason Fonseca",
+              href: "https://www.linkedin.com/in/mason-fonseca-b66791448/",
+              ariaLabel: "Mason Fonseca on LinkedIn"
+            }
+          ]}
           copyright="© 2027 System Maven. All rights reserved."
           topText="Back to top"
           logoSrc="https://storage.googleapis.com/webild/users/user_3OII0fwgBWN9rIshCLuq77N8hav/uploaded-1798826415693-njd57q65.jpg"

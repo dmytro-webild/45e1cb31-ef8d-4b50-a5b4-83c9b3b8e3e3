@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import Icon, { type IconName } from "@/components/kit/Icon";
 import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -10,11 +11,19 @@ type FooterLink = { text: string; href: string };
 
 type FooterColumn = { title: string; links: FooterLink[] };
 
+type FooterSocial = {
+  icon: IconName;
+  label: string;
+  href: string;
+  ariaLabel?: string;
+};
+
 type FooterTrayWordmarkProps = {
   brand: string;
   logoSrc?: string;
   wordmark?: string;
   columns?: FooterColumn[];
+  socials?: FooterSocial[];
   copyright?: string;
   topText?: string;
   ariaLabel?: string;
@@ -32,7 +41,7 @@ const logoCropStyle = {
   filter: "url(#sm-logo-knockout)",
 } as const;
 
-const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright, topText = "Back to top", ariaLabel, className }: FooterTrayWordmarkProps) => {
+const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], socials = [], copyright, topText = "Back to top", ariaLabel, className }: FooterTrayWordmarkProps) => {
   const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLParagraphElement>(null);
@@ -95,9 +104,28 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright,
           )}
         </div>
 
-        <div className="mx-auto mt-[clamp(3rem,6vw,5rem)] flex w-[var(--container)] flex-wrap items-center justify-between gap-x-[var(--gap)] gap-y-[0.75rem] border-t border-border pt-[1.25rem]">
+        <div className="mx-auto mt-[clamp(3rem,6vw,5rem)] flex w-[var(--container)] flex-col gap-[1.25rem] border-t border-border pt-[1.25rem] lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-[var(--gap)]">
           {copyright && <p className="text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{copyright}</p>}
-          <a href="#" className="group flex items-center gap-[0.625rem] text-[length:var(--text-small)] leading-[1.5]">
+          {socials.length > 0 && (
+            <div className="flex flex-wrap items-center gap-x-[1.25rem] gap-y-[0.75rem]">
+              {socials.map((social) => (
+                <a
+                  key={`${social.label}-${social.href}`}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.ariaLabel ?? social.label}
+                  className="group flex items-center gap-[0.5rem] text-[length:var(--text-small)] leading-[1.5] text-muted-foreground transition-colors duration-300 hover:text-foreground"
+                >
+                  <span className="flex size-[2rem] shrink-0 items-center justify-center rounded-[0.625rem] bg-background text-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
+                    <Icon name={social.icon} aria-hidden="true" className="size-[1rem]" strokeWidth={1.75} />
+                  </span>
+                  <span className="whitespace-nowrap">{social.label}</span>
+                </a>
+              ))}
+            </div>
+          )}
+          <a href="#" className="group flex w-fit items-center gap-[0.625rem] text-[length:var(--text-small)] leading-[1.5]">
             {topText}
             <div className="flex size-[2rem] items-center justify-center rounded-[0.625rem] bg-background transition-colors duration-300 group-hover:bg-accent">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1rem]" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">

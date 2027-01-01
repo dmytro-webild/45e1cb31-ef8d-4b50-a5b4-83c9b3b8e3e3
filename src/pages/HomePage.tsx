@@ -291,15 +291,15 @@ export default function HomePage() {
             }
           ]}
           help={{
-            label: "Gavin Intellisano",
+            label: "Gavin and Mason",
             title: "Still have questions?",
-            description: "Co-founder in Trumbull. We are always available—send a note anytime and we will message you right after our classes end.",
+            description: "Founders in Trumbull. Send us a note anytime and we will answer ASAP.",
             cta: {
               text: "Send a message",
               href: "#contact-dark-form-card"
             },
-            imageSrc: "https://img.b2bpic.net/free-photo/portrait-good-looking-young-man-smiling-while-doing-data-backup-laptop-working-tech-support_662251-90.jpg",
-            imageAlt: "Portrait of a good-looking young man smiling while doing a data backup on a laptop and working on tech support"
+            imageSrc: "https://storage.googleapis.com/webild/users/user_3OII0fwgBWN9rIshCLuq77N8hav/uploaded-1798841954465-opu5165c.jpg",
+            imageAlt: "Gavin and Mason standing beside the System Maven banner"
           }}
         />
       </div>

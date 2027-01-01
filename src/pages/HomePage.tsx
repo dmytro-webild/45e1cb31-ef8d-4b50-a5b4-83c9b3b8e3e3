@@ -98,8 +98,8 @@ export default function HomePage() {
             {
               title: "Everyday tech help",
               description: "Hands-on help with setups, software issues, slow devices, and getting things working again.",
-              imageSrc: "photo://technician helping set up a laptop and desktop computer",
-              imageAlt: "Technician helping with computer setup and troubleshooting"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-cleaning-her-laptop-key-board_23-2149402396.jpg",
+              imageAlt: "technician setting up laptop and desktop"
             },
             {
               title: "What comes included",

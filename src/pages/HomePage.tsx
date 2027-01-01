@@ -23,7 +23,7 @@ export default function HomePage() {
         <HeroBoardFrame
           className="bg-transparent"
           tag="Trumbull, CT"
-          title="Custom PCs, websites, and tech help"
+          title="System Maven: Custom PCs, Websites & Tech Help in Trumbull, CT"
           description="Custom computers, website creation, repairs, and hands-on tech help from two student founders in Trumbull. Always available—we message right after our classes end."
           primaryButton={{
             text: "Start a build",
@@ -196,7 +196,6 @@ export default function HomePage() {
           items={[
             {
               company: "Trumbull Town Hall",
-              quote: "Watching the Town of Trumbull welcome System Maven at the official Town Hall ribbon-cutting ceremony in March 2025 showed how deeply our community backs these young builders.",
               stats: [
                 {
                   label: "Ceremony date",
@@ -210,7 +209,6 @@ export default function HomePage() {
             },
             {
               company: "Trumbull Chamber",
-              quote: "With the Trumbull Chamber of Commerce and Bridgeport Regional Business Council backing their launch, System Maven gives local offices dependable tech help, repairs, and custom computers close to home.",
               stats: [
                 {
                   label: "Co-hosts",
@@ -224,7 +222,6 @@ export default function HomePage() {
             },
             {
               company: "Connecticut State Senate",
-              quote: "Seeing System Maven recognized at the Connecticut State Senate Chamber in May 2025 was a proud moment for everyone who has supported these student founders from the start.",
               stats: [
                 {
                   label: "Recognized",
@@ -238,7 +235,6 @@ export default function HomePage() {
             },
             {
               company: "Code Ninjas Trumbull",
-              quote: "Gavin and Mason first sharpened their computer skills at Code Ninjas right here in Trumbull. Now they bring that same focus to every custom gaming PC they build.",
               stats: [
                 {
                   label: "Founders",
@@ -252,7 +248,6 @@ export default function HomePage() {
             },
             {
               company: "Trumbull Community",
-              quote: "Neighbors across Trumbull trust System Maven for straightforward troubleshooting and custom gaming PCs built with real attention to detail, right here in town.",
               stats: [
                 {
                   label: "Core services",

@@ -25,7 +25,7 @@ type Stat = { label: string; value: string };
 
 type Testimonial = {
   company: string;
-  quote: string;
+  quote?: string;
   name?: string;
   role?: string;
   imageSrc?: string;
@@ -151,9 +151,11 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                           )}
                           <h3 className="text-[length:calc(var(--text-h3)*0.75)] leading-[1.3] tracking-[-0.02em] [overflow-wrap:anywhere]">{item.company}</h3>
                         </div>
-                        <blockquote className="mt-[clamp(1.5rem,3vw,2.5rem)]">
-                          <p className={cn("text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-pretty [overflow-wrap:anywhere]", !hasAside && "max-w-[42ch]")}>“{item.quote}”</p>
-                        </blockquote>
+                        {item.quote && (
+                          <blockquote className="mt-[clamp(1.5rem,3vw,2.5rem)]">
+                            <p className={cn("text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-pretty [overflow-wrap:anywhere]", !hasAside && "max-w-[42ch]")}>“{item.quote}”</p>
+                          </blockquote>
+                        )}
                         {item.stats && item.stats.length > 0 && (
                           <div className="mt-auto pt-8">
                             <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-current/15 pt-5">

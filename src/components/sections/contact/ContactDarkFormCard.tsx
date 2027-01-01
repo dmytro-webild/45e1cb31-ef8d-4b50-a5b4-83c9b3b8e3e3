@@ -1,4 +1,5 @@
 import { useId, useRef } from "react";
+import { Mail } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -13,6 +14,7 @@ type ContactData = { name: string; email: string; company: string; message: stri
 
 type ContactDarkFormCardProps = {
   title: string;
+  email?: string;
   formTitle?: string;
   fields?: Partial<{ name: string; email: string; company: string; message: string }>;
   placeholders?: Partial<{ name: string; email: string; company: string; message: string }>;
@@ -61,6 +63,7 @@ const ImagePanel = ({ src, alt, reduce }: { src: string; alt: string; reduce: bo
 
 const ContactDarkFormCard = ({
   title,
+  email,
   formTitle,
   fields,
   placeholders,
@@ -100,6 +103,20 @@ const ContactDarkFormCard = ({
               imageSrc ? "max-w-[18ch]" : "max-w-[12ch]",
             )}
           />
+          {email && (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={spring(0.15)}
+              className="mt-[clamp(1.25rem,2.4vw,2rem)]"
+            >
+              <a href={`mailto:${email}`} className="btn-link max-w-full [overflow-wrap:anywhere]">
+                <Mail aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+                <span>{email}</span>
+              </a>
+            </motion.div>
+          )}
         </div>
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 72 }}

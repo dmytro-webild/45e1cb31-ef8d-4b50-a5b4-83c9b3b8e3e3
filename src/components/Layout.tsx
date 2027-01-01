@@ -115,8 +115,8 @@ export default function Layout() {
               title: "Contact",
               links: [
                 {
-                  text: "Email us",
-                  href: "#contact-dark-form-card"
+                  text: "systemmavenco@gmail.com",
+                  href: "mailto:systemmavenco@gmail.com"
                 },
                 {
                   text: "systemmaven.co",

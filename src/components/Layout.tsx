@@ -54,7 +54,7 @@ export default function Layout() {
                   href: "#services"
                 },
                 {
-                  text: "Business Servers",
+                  text: "Tech Help",
                   href: "#services"
                 },
                 {

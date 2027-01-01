@@ -23,8 +23,8 @@ export default function HomePage() {
         <HeroBoardFrame
           className="bg-transparent"
           tag="Trumbull, CT"
-          title="Custom PCs and servers, built by hand"
-          description="Gaming rigs, small business servers, and hardware repair from two student founders in Trumbull."
+          title="Custom PCs and local tech help"
+          description="Custom computers, everyday troubleshooting, and hands-on help fixing things from two student founders in Trumbull."
           primaryButton={{
             text: "Start a build",
             href: "#contact-dark-form-card"
@@ -73,7 +73,7 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Services"
           title="Hardware built and fixed in Trumbull"
-          description="Custom systems and dependable repairs, tailored to how you play or work."
+          description="Custom computers, repairs, and everyday tech help, tailored to how you play or work."
           backgroundImageSrc="https://img.b2bpic.net/free-photo/modern-monitor-elegant-table_23-2150706405.jpg"
           items={[
             {
@@ -96,14 +96,14 @@ export default function HomePage() {
               valueLabel: "custom-spec builds verified"
             },
             {
-              title: "Business server builds",
-              description: "Reliable servers configured for small business workloads and storage.",
-              imageSrc: "https://img.b2bpic.net/free-photo/supervisor-overseeing-server-hub_482257-90833.jpg",
-              imageAlt: "technician working in server room"
+              title: "Everyday tech help",
+              description: "Hands-on help with setups, software issues, slow devices, and getting things working again.",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-cleaning-her-laptop-key-board_23-2149402396.jpg",
+              imageAlt: "technician setting up laptop and desktop"
             },
             {
               title: "What comes included",
-              description: "Practical assembly steps for dependable gaming and office systems.",
+              description: "Practical steps for custom builds, fixes, and everyday tech support.",
               rows: [
                 {
                   label: "Part compatibility check",
@@ -126,8 +126,8 @@ export default function HomePage() {
               imageAlt: "Top view circuit board repair"
             },
             {
-              title: "Focused hardware lineup",
-              description: "Dedicated gaming rigs, business servers, and everyday computer repair.",
+              title: "Focused service lineup",
+              description: "Custom computers, hands-on repairs, and everyday tech help.",
               value: "3",
               valueLabel: "core service specialties"
             }
@@ -210,7 +210,7 @@ export default function HomePage() {
             },
             {
               company: "Trumbull Chamber",
-              quote: "With the Trumbull Chamber of Commerce and Bridgeport Regional Business Council backing their launch, System Maven gives local offices dependable custom servers and troubleshooting close to home.",
+              quote: "With the Trumbull Chamber of Commerce and Bridgeport Regional Business Council backing their launch, System Maven gives local offices dependable tech help, repairs, and custom computers close to home.",
               name: "Kevin Okafor",
               role: "Small business owner",
               imageSrc: "https://img.b2bpic.net/free-photo/man-working-his-office-laptop_329181-16292.jpg",
@@ -341,7 +341,7 @@ export default function HomePage() {
             name: "Your full name",
             email: "hello@example.com",
             company: "Business name, if any",
-            message: "Tell us about your PC, server, or repair."
+            message: "Tell us about your PC build, repair, or what you need help fixing."
           }}
           title="Message Gavin and Mason"
         />

@@ -26,9 +26,9 @@ type Stat = { label: string; value: string };
 type Testimonial = {
   company: string;
   quote: string;
-  name: string;
+  name?: string;
   role?: string;
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
   logoSrc?: string;
   logoAlt?: string;
@@ -46,7 +46,7 @@ type TestimonialSpotlightCarouselProps = {
 };
 
 const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgroundImageSrc, ariaLabel, className }: TestimonialSpotlightCarouselProps) => {
-  const wash = backgroundImageSrc ?? items[0]?.imageSrc;
+  const wash = backgroundImageSrc ?? items.find((item) => item.imageSrc)?.imageSrc;
   const reduce = useReducedMotion();
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps", duration: 32 });
   const sectionRef = useRef<HTMLElement>(null);
@@ -76,7 +76,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
 
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[calc(var(--section-space)/2)]", className)}>
-      <div className="relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-deep py-[var(--section-space)] text-white">
+      <div className={cn("relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-deep py-[var(--section-space)]", wash ? "text-white" : "text-deep-foreground")}>
         {wash && (
           <>
             <Media
@@ -99,7 +99,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={HEADER_VIEW}
                 transition={SPRING}
-                className="mb-[20px] whitespace-nowrap rounded-full bg-white/10 px-[14px] py-[6px] text-[length:var(--text-label)] leading-[1.5] text-white"
+                className={cn("mb-[20px] whitespace-nowrap rounded-full px-[14px] py-[6px] text-[length:var(--text-label)] leading-[1.5]", wash ? "bg-white/10 text-white" : "bg-deep-foreground/10 text-deep-foreground")}
               >
                 {tag}
               </motion.p>
@@ -111,7 +111,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={HEADER_VIEW}
                 transition={{ ...SPRING, delay: 0.15 }}
-                className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-white/70"
+                className={cn("mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance", wash ? "text-white/70" : "text-deep-foreground/70")}
               >
                 {description}
               </motion.p>
@@ -126,12 +126,14 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
           >
             <div ref={emblaRef} className={cn("overflow-hidden", scrollable && "cursor-grab active:cursor-grabbing")}>
               <ul className="-ml-[var(--gap)] flex">
-                {items.map((item, index) => (
+                {items.map((item, index) => {
+                  const hasAside = Boolean(item.imageSrc || item.name || item.role);
+                  return (
                   <li
-                    key={`${index}-${item.name}`}
+                    key={`${index}-${item.name ?? item.company}`}
                     className={cn("flex min-w-0 shrink-0 grow-0 basis-[92%] pl-[var(--gap)]", items.length > 1 ? "lg:basis-[80%]" : "lg:basis-full")}
                   >
-                    <figure className={cn("grid w-full grid-cols-1 gap-[clamp(1.5rem,3vw,2rem)] rounded-[var(--radius-card)] p-[clamp(1.25rem,2.6vw,2.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:gap-[clamp(2rem,4vw,4rem)]", SURFACES[index % SURFACES.length])}>
+                    <figure className={cn("grid w-full grid-cols-1 gap-[clamp(1.5rem,3vw,2rem)] rounded-[var(--radius-card)] p-[clamp(1.25rem,2.6vw,2.5rem)]", hasAside && "lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:gap-[clamp(2rem,4vw,4rem)]", SURFACES[index % SURFACES.length])}>
                       <div className="flex min-w-0 flex-col">
                         <div className="flex items-center gap-3">
                           {item.logoSrc ? (
@@ -150,7 +152,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                           <h3 className="text-[length:calc(var(--text-h3)*0.75)] leading-[1.3] tracking-[-0.02em] [overflow-wrap:anywhere]">{item.company}</h3>
                         </div>
                         <blockquote className="mt-[clamp(1.5rem,3vw,2.5rem)]">
-                          <p className="text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-pretty [overflow-wrap:anywhere]">“{item.quote}”</p>
+                          <p className={cn("text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-pretty [overflow-wrap:anywhere]", !hasAside && "max-w-[42ch]")}>“{item.quote}”</p>
                         </blockquote>
                         {item.stats && item.stats.length > 0 && (
                           <div className="mt-auto pt-8">
@@ -165,24 +167,31 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                           </div>
                         )}
                       </div>
-                      <div className="flex min-w-0 flex-col gap-4">
-                        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] lg:aspect-auto lg:min-h-[16rem] lg:flex-1">
-                          <Media
-                            src={item.imageSrc}
-                            alt={item.imageAlt ?? item.name}
-                            loading="lazy"
-                            decoding="async"
-                            className="absolute inset-0 size-full object-cover"
-                          />
+                      {hasAside && (
+                        <div className="flex min-w-0 flex-col gap-4">
+                          {item.imageSrc && (
+                            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] lg:aspect-auto lg:min-h-[16rem] lg:flex-1">
+                              <Media
+                                src={item.imageSrc}
+                                alt={item.imageAlt ?? item.name ?? item.company}
+                                loading="lazy"
+                                decoding="async"
+                                className="absolute inset-0 size-full object-cover"
+                              />
+                            </div>
+                          )}
+                          {(item.name || item.role) && (
+                            <figcaption className="flex flex-col gap-1">
+                              {item.name && <p className="text-[length:var(--text-body-lg)] leading-[1.4] [overflow-wrap:anywhere]">{item.name}</p>}
+                              {item.role && <p className="text-[length:var(--text-small)] leading-[1.5] opacity-70 [overflow-wrap:anywhere]">{item.role}</p>}
+                            </figcaption>
+                          )}
                         </div>
-                        <figcaption className="flex flex-col gap-1">
-                          <p className="text-[length:var(--text-body-lg)] leading-[1.4] [overflow-wrap:anywhere]">{item.name}</p>
-                          {item.role && <p className="text-[length:var(--text-small)] leading-[1.5] opacity-70 [overflow-wrap:anywhere]">{item.role}</p>}
-                        </figcaption>
-                      </div>
+                      )}
                     </figure>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
             {scrollable && (

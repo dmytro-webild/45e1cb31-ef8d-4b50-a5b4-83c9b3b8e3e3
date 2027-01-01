@@ -352,6 +352,7 @@ export default function HomePage() {
             company: "Business name, if any",
             message: "Tell us about your PC build, website, repair, or what you need help fixing. We'll message you right after our classes end."
           }}
+          email="systemmavenco@gmail.com"
           title="Message Gavin and Mason"
         />
       </div>

@@ -5,6 +5,16 @@ import FooterTrayWordmark from "@/components/sections/footer/FooterTrayWordmark"
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="chip" data-card="tray" data-pattern="none">
+      <svg aria-hidden="true" width="0" height="0" className="pointer-events-none absolute">
+        <defs>
+          <filter id="sm-logo-knockout" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="0.914 0 0 0 0  0 0.949 0 0 0  0 0 0.933 0 0  0.42 0.42 0.42 0 -0.18"
+            />
+          </filter>
+        </defs>
+      </svg>
       <header data-webild-section="Header">
         <NavbarFloatingPill
           brand="System Maven"

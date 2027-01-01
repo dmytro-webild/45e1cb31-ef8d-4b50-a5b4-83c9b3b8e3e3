@@ -23,6 +23,15 @@ type FooterTrayWordmarkProps = {
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 
+const logoCropStyle = {
+  width: "231.68%",
+  height: "142%",
+  maxWidth: "none",
+  left: "-62.38%",
+  top: "-30%",
+  filter: "url(#sm-logo-knockout)",
+} as const;
+
 const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright, topText = "Back to top", ariaLabel, className }: FooterTrayWordmarkProps) => {
   const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -54,9 +63,11 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright,
     <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative bg-background pt-[calc(var(--section-space)/2)] text-foreground", className)}>
       <div className="relative isolate mx-[var(--panel-inset)] mb-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-card pt-[clamp(2.5rem,5vw,4.5rem)] text-card-foreground">
         <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <motion.a {...rise(0)} href="#" aria-label={brand} className="flex w-fit min-w-0 items-start">
+          <motion.a {...rise(0)} href="#" aria-label={brand} className="flex w-fit min-w-0 items-start transition-opacity duration-300 hover:opacity-80">
             {logoSrc ? (
-              <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-[clamp(2rem,3vw,2.5rem)] w-auto max-w-[60vw] object-contain" />
+              <span className="relative block aspect-[101/100] w-[clamp(4.5rem,6vw,6rem)] shrink-0 overflow-hidden">
+                <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" style={logoCropStyle} className="pointer-events-none absolute" />
+              </span>
             ) : (
               <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] leading-[1.2] tracking-[var(--heading-tracking)] [overflow-wrap:anywhere]">{brand}</p>
             )}
@@ -97,8 +108,10 @@ const FooterTrayWordmark = ({ brand, logoSrc, wordmark, columns = [], copyright,
         </div>
 
         {logoSrc ? (
-          <div aria-hidden="true" className="mx-auto mb-[clamp(1.5rem,3vw,2.5rem)] mt-[clamp(1.5rem,4vw,3rem)] w-[var(--container)] [mask-image:linear-gradient(to_bottom,black,rgb(0_0_0/0.35))]">
-            <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="block h-auto w-full max-h-[clamp(5rem,20vw,18rem)] object-contain" />
+          <div aria-hidden="true" className="mx-auto mb-[clamp(1.5rem,3vw,2.5rem)] mt-[clamp(1.5rem,4vw,3rem)] w-[var(--container)] [mask-image:linear-gradient(to_bottom,black_15%,rgb(0_0_0/0.15))]">
+            <span className="relative mx-auto block aspect-[101/100] w-[clamp(8.5rem,16vw,13.5rem)] overflow-hidden opacity-75">
+              <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" style={logoCropStyle} className="pointer-events-none absolute" />
+            </span>
           </div>
         ) : (
         <div ref={boxRef} aria-hidden="true" className="relative mx-auto mt-[clamp(1.5rem,4vw,3rem)] w-[var(--container)] min-w-0">

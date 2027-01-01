@@ -57,10 +57,26 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
       <div
         className={`relative mx-auto w-[var(--container)] rounded-[var(--radius-card)] transition-colors duration-700 ${solid ? "bg-[color-mix(in_srgb,var(--card)_92%,transparent)] text-card-foreground backdrop-blur-[12px]" : "bg-transparent text-foreground"}`}
       >
-        <div className="flex h-[3.5rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:pl-[1.25rem] lg:pr-[0.625rem]">
-          <a href="#" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center">
+        <div className="flex h-[4.25rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:h-[4.75rem] lg:pl-[1.25rem] lg:pr-[0.625rem]">
+          <a href="#" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center transition-opacity duration-300 hover:opacity-80">
             {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[40vw] object-contain" />
+              <span className="relative block aspect-[101/100] size-[3.25rem] shrink-0 overflow-hidden lg:size-[3.75rem]">
+                <img
+                  src={logoSrc}
+                  alt={brand}
+                  loading="eager"
+                  decoding="async"
+                  style={{
+                    width: "231.68%",
+                    height: "142%",
+                    maxWidth: "none",
+                    left: "-62.38%",
+                    top: "-30%",
+                    filter: "url(#sm-logo-knockout)",
+                  }}
+                  className="pointer-events-none absolute"
+                />
+              </span>
             ) : (
               <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-none tracking-[var(--heading-tracking)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
             )}

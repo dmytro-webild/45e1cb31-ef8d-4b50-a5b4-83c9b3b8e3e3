@@ -176,11 +176,6 @@ export default function HomePage() {
           title="Started by two longtime friends from Code Ninjas, Gavin Intellisano and Mason Fonseca launched System Maven after developing their computer skills in Trumbull."
           items={[
             {
-              icon: "code",
-              title: "Code Ninjas training",
-              description: "Where both founders first developed their computer skills before launching their own venture."
-            },
-            {
               icon: "users",
               title: "Direct partnership",
               description: "Years of friendship let Gavin and Mason work side by side on every customer system."

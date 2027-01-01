@@ -36,6 +36,10 @@ export default function Layout() {
               href: "#customers"
             },
             {
+              name: "Reviews",
+              href: "#reviews"
+            },
+            {
               name: "FAQ",
               href: "#faq-tray-accordion-1"
             }
@@ -87,6 +91,10 @@ export default function Layout() {
                 {
                   text: "Local Recognition",
                   href: "#customers"
+                },
+                {
+                  text: "Reviews",
+                  href: "#reviews"
                 },
                 {
                   text: "Home",

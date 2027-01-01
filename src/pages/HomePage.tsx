@@ -202,10 +202,6 @@ export default function HomePage() {
             {
               company: "Trumbull Town Hall",
               quote: "Watching the Town of Trumbull welcome System Maven at the official Town Hall ribbon-cutting ceremony in March 2025 showed how deeply our community backs these young builders.",
-              name: "Imogen Carter",
-              role: "Ribbon-cutting attendee",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiley-woman-desk-front-view_23-2149741202.jpg",
-              imageAlt: "Smiley woman at desk front view",
               stats: [
                 {
                   label: "Ceremony date",
@@ -220,10 +216,6 @@ export default function HomePage() {
             {
               company: "Trumbull Chamber",
               quote: "With the Trumbull Chamber of Commerce and Bridgeport Regional Business Council backing their launch, System Maven gives local offices dependable tech help, repairs, and custom computers close to home.",
-              name: "Kevin Okafor",
-              role: "Small business owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-working-his-office-laptop_329181-16292.jpg",
-              imageAlt: "Man working in his office at laptop",
               stats: [
                 {
                   label: "Co-hosts",
@@ -238,10 +230,6 @@ export default function HomePage() {
             {
               company: "Connecticut State Senate",
               quote: "Seeing System Maven recognized at the Connecticut State Senate Chamber in May 2025 was a proud moment for everyone who has supported these student founders from the start.",
-              name: "Hannah Webb",
-              role: "Community supporter, Trumbull",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-woman-lifestyle-clean-urban-space_23-2149015702.jpg",
-              imageAlt: "Beautiful woman lifestyle in a clean urban space",
               stats: [
                 {
                   label: "Recognized",
@@ -256,10 +244,6 @@ export default function HomePage() {
             {
               company: "Code Ninjas Trumbull",
               quote: "Gavin and Mason first sharpened their computer skills at Code Ninjas right here in Trumbull. Now they bring that same focus to every custom gaming PC they build.",
-              name: "Jacob Price",
-              role: "Parent, Trumbull",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-senior-man-holding-laptop_23-2148404319.jpg",
-              imageAlt: "Modern senior man holding a laptop",
               stats: [
                 {
                   label: "Founders",
@@ -274,10 +258,6 @@ export default function HomePage() {
             {
               company: "Trumbull Community",
               quote: "Neighbors across Trumbull trust System Maven for straightforward troubleshooting and custom gaming PCs built with real attention to detail, right here in town.",
-              name: "Leah Brooks",
-              role: "Gaming PC customer",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-playing-computer_23-2149005224.jpg",
-              imageAlt: "Medium shot woman playing on computer",
               stats: [
                 {
                   label: "Core services",

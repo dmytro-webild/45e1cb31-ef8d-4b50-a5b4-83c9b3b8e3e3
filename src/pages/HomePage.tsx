@@ -3,7 +3,6 @@ import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWi
 import MetricsTrayCounters from "@/components/sections/metrics/MetricsTrayCounters";
 import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
 import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
-import ReviewsGrid from "@/components/sections/reviews/ReviewsGrid";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -291,67 +290,6 @@ export default function HomePage() {
               ]
             }
           ]}
-        />
-      </div>
-
-      <div id="reviews" data-webild-section="ReviewsGrid" data-webild-section-id="ReviewsGrid-1" data-section="reviews">
-        <ReviewsGrid
-          className="bg-transparent"
-          tag={{
-            text: "Reviews",
-            icon: "star"
-          }}
-          title="What neighbors say"
-          highlight="about our work"
-          description="Feedback on custom PC builds, website creation, repairs, and everyday tech help around Trumbull."
-          items={[
-            {
-              rating: 5,
-              service: "Gaming PC",
-              quote: "Gavin and Mason walked me through every part so the build stayed right in budget. Cable management was super clean and it booted up ready to play.",
-              name: "Daniel Morales",
-              role: "Trumbull, CT"
-            },
-            {
-              rating: 5,
-              service: "Website",
-              quote: "They put together a simple, mobile-friendly site for my small project and always got back to my messages right after classes ended.",
-              name: "Claire Novak",
-              role: "Local business owner"
-            },
-            {
-              rating: 5,
-              service: "Repair",
-              quote: "My laptop was crawling and overheating every time I opened a browser. They found the issue quickly, cleaned it up, and had it running smoothly again.",
-              name: "Noah Bennett",
-              role: "Student, Trumbull"
-            },
-            {
-              rating: 5,
-              service: "Tech help",
-              quote: "I needed help setting up a new home desktop and moving my files over without losing anything. Super patient, clear, and easy to work with.",
-              name: "Rachel Kim",
-              role: "Trumbull resident"
-            },
-            {
-              rating: 5,
-              service: "Gaming PC",
-              quote: "Easy three-step process from sending in my request to picking parts over text. It ran cool and quiet right out of the box.",
-              name: "Owen Gallagher",
-              role: "Custom build customer"
-            },
-            {
-              rating: 5,
-              service: "Repair",
-              quote: "Great having dependable tech help right here in town. They explained what needed replacing in plain English before doing any work.",
-              name: "Maya Patel",
-              role: "Parent, Trumbull"
-            }
-          ]}
-          cta={{
-            text: "Start your build",
-            href: "#contact-dark-form-card"
-          }}
         />
       </div>
 

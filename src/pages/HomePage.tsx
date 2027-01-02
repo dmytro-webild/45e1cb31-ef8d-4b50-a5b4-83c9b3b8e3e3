@@ -24,7 +24,7 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Trumbull, CT"
           title="System Maven: Custom PCs, Websites & Tech Help in Trumbull, CT"
-          description="Custom computers, website creation, repairs, and hands-on tech help from two student founders in Trumbull. Always available—we message right after our classes end."
+          description="Tech that works from two Trumbull founders you can text. Always available—we message right after our classes end."
           primaryButton={{
             text: "Start a build",
             href: "#contact-dark-form-card"
